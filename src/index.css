@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+/* ==============================
+   DESIGN TOKENS
+============================== */
+
+@theme {
+  /* Colors */
+  --color-primary: #29452A;      /* Deep Green — 제목, 강조, 다크 섹션 */
+  --color-accent: #789C20;       /* Olive — 포인트, 레이블, 호버 */
+  --color-orange: #F97316;       /* Orange — 보조 포인트 컬러 */
+  --color-lime: #D9FFA8;         /* Lime — Hero 배경 circle, 다크 섹션 텍스트 */
+  --color-lime-soft: #EFFFD8;    /* Soft Lime — 밝은 섹션 배경 */
+  --color-background: #FAFCF4;   /* Cream — 기본 배경 */
+  --color-surface: #ffffff;      /* White — 카드, 서피스 */
+  --color-text: #182015;         /* Dark — 본문 텍스트 */
+  --color-muted: #5a7a35;        /* Medium Green — 보조 텍스트 */
+  --color-border: #ddefb8;       /* Light Lime — 테두리 */
+
+  /* Typography */
+  --font-display: "Outfit", "Pretendard", sans-serif;
+  --font-body: "Pretendard", sans-serif;
+  --font-script: "Caveat", cursive;
+
+  /* Layout */
+  --spacing-container: 80rem;
+  --spacing-section: 7.5rem;
+
+  /* Border Radius */
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+
+  /* Animation */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==============================
+   BASE STYLES
+============================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-body antialiased;
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    @apply bg-lime text-primary;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+  }
+}
+
+/* ==============================
+   COMMON UTILITIES
+============================== */
+
+@utility page-container {
+  width: 100%;
+  max-width: var(--spacing-container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+@utility section-padding {
+  padding-block: clamp(4rem, 8vw, var(--spacing-section));
+}
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
