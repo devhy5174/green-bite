@@ -1,7 +1,10 @@
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+import { useDemoModal } from '../../hooks/useDemoModal';
+import DemoModal from '../ui/DemoModal';
 
 export default function ContactVisit() {
   const ref = useScrollReveal<HTMLElement>();
+  const { activeLink, handleLinkClick, closeModal } = useDemoModal();
 
   return (
     <section ref={ref} id="contact" className="section-padding bg-background">
@@ -31,6 +34,7 @@ export default function ContactVisit() {
               data-reveal
               data-reveal-delay="0.2"
               type="button"
+              onClick={() => handleLinkClick('groupOrder')}
               className="mt-8 inline-flex items-center gap-2 bg-primary text-lime px-7 py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity min-h-[44px]"
             >
               단체 주문 문의하기
@@ -42,12 +46,14 @@ export default function ContactVisit() {
             >
               <button
                 type="button"
+                onClick={() => handleLinkClick('naverPlace')}
                 className="inline-flex items-center gap-2 border border-primary/40 text-primary px-5 py-3 rounded-button text-sm font-medium hover:bg-primary hover:text-lime transition-colors min-h-[44px]"
               >
                 네이버 플레이스
               </button>
               <button
                 type="button"
+                onClick={() => handleLinkClick('instagram')}
                 className="inline-flex items-center gap-2 border border-primary/40 text-primary px-5 py-3 rounded-button text-sm font-medium hover:bg-primary hover:text-lime transition-colors min-h-[44px]"
               >
                 인스타그램
@@ -141,6 +147,8 @@ export default function ContactVisit() {
 
         </div>
       </div>
+
+      {activeLink && <DemoModal link={activeLink} onClose={closeModal} />}
     </section>
   );
 }

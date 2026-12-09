@@ -1,3 +1,6 @@
+import { useDemoModal } from '../../hooks/useDemoModal';
+import DemoModal from '../ui/DemoModal';
+
 const NAV_LINKS = [
   { href: '#brand',   label: '브랜드 소개' },
   { href: '#menu',    label: '대표 메뉴' },
@@ -6,6 +9,8 @@ const NAV_LINKS = [
 ];
 
 export default function Footer() {
+  const { activeLink, handleLinkClick, closeModal } = useDemoModal();
+
   return (
     <footer className="bg-primary">
       <div className="page-container py-10 md:py-14">
@@ -41,10 +46,11 @@ export default function Footer() {
             ))}
           </nav>
 
-          {/* SNS 아이콘 — 실제 채널 연결 시 <a href="URL"> 로 교체 */}
+          {/* SNS 아이콘 */}
           <div className="mt-5 flex gap-2.5">
             <button
               type="button"
+              onClick={() => handleLinkClick('instagram')}
               className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-lime/60 hover:text-lime hover:border-lime/40 transition-colors"
               aria-label="인스타그램"
             >
@@ -56,6 +62,7 @@ export default function Footer() {
             </button>
             <button
               type="button"
+              onClick={() => handleLinkClick('naverPlace')}
               className="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-lime/60 hover:text-lime hover:border-lime/40 transition-colors"
               aria-label="네이버 플레이스"
             >
@@ -100,6 +107,8 @@ export default function Footer() {
 
         </div>
       </div>
+
+      {activeLink && <DemoModal link={activeLink} onClose={closeModal} />}
     </footer>
   );
 }
