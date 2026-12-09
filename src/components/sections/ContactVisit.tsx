@@ -75,7 +75,7 @@ export default function ContactVisit() {
                 <h3 className="font-display font-semibold text-xs tracking-widest uppercase text-lime/70 mb-2">
                   매장 주소
                 </h3>
-                <address className="not-italic text-lime-soft/85 leading-relaxed text-sm break-keep">
+                <address className="not-italic text-lime-soft/85 leading-relaxed text-sm md:text-base break-keep">
                   서울특별시 강남구 테헤란로 123<br />
                   그린빌딩 1층 (임시 주소)
                 </address>
@@ -101,7 +101,7 @@ export default function ContactVisit() {
                 <h3 className="font-display font-semibold text-xs tracking-widest uppercase text-lime/70 mb-2">
                   영업시간
                 </h3>
-                <dl className="space-y-2 text-sm">
+                <dl className="space-y-2 text-sm md:text-base">
                   <div className="flex gap-4 items-baseline">
                     <dt className="text-lime/60 flex-shrink-0 whitespace-nowrap">평일</dt>
                     <dd className="text-lime-soft/85">오전 10:00 — 오후 9:00</dd>
@@ -132,8 +132,8 @@ export default function ContactVisit() {
                 <h3 className="font-display font-semibold text-xs tracking-widest uppercase text-lime/70 mb-2">
                   연락처
                 </h3>
-                <p className="text-lime-soft/85 text-sm">000-0000-0000 (임시)</p>
-                <p className="mt-1 text-sm text-lime/60">greenbite@example.com (임시)</p>
+                <p className="text-lime-soft/85 text-sm md:text-base">000-0000-0000 (임시)</p>
+                <p className="mt-1 text-sm md:text-base text-lime/60">greenbite@example.com (임시)</p>
               </div>
             </div>
 

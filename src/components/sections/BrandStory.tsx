@@ -62,8 +62,8 @@ export default function BrandStory() {
                   <path d="M12 12C10 7 6 4 2 3c0 5 4 9 10 9z" />
                   <path d="M12 12C14 7 18 4 22 3c0 5-4 9-10 9z" />
                 </svg>
-                <p className="font-display font-semibold text-sm text-white leading-tight">국내산 채소</p>
-                <p className="text-xs text-lime-soft/55 leading-snug">100% 국내산 엄선</p>
+                <p className="font-display font-semibold text-sm md:text-base text-white leading-tight">국내산 채소</p>
+                <p className="text-xs md:text-sm text-lime-soft/55 leading-snug">100% 국내산 엄선</p>
               </div>
 
               {/* 매일 아침 손질 */}
@@ -84,8 +84,8 @@ export default function BrandStory() {
                   <line x1="4.22" y1="19.78" x2="6.34" y2="17.66" />
                   <line x1="17.66" y1="6.34" x2="19.78" y2="4.22" />
                 </svg>
-                <p className="font-display font-semibold text-sm text-white leading-tight">매일 아침 손질</p>
-                <p className="text-xs text-lime-soft/55 leading-snug">당일 직접 준비</p>
+                <p className="font-display font-semibold text-sm md:text-base text-white leading-tight">매일 아침 손질</p>
+                <p className="text-xs md:text-sm text-lime-soft/55 leading-snug">당일 직접 준비</p>
               </div>
 
               {/* 재료 본연의 맛 */}
@@ -98,8 +98,8 @@ export default function BrandStory() {
                 >
                   <path d="M12 3c-3.5 4.5-6 8-6 11a6 6 0 0 0 12 0c0-3-2.5-6.5-6-11z" />
                 </svg>
-                <p className="font-display font-semibold text-sm text-white leading-tight">재료 본연의 맛</p>
-                <p className="text-xs text-lime-soft/55 leading-snug">무첨가 드레싱</p>
+                <p className="font-display font-semibold text-sm md:text-base text-white leading-tight">재료 본연의 맛</p>
+                <p className="text-xs md:text-sm text-lime-soft/55 leading-snug">무첨가 드레싱</p>
               </div>
             </div>
           </div>

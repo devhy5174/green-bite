@@ -17,7 +17,7 @@ export default function SignatureMenu() {
           <h2 data-reveal data-reveal-delay="0.08" className="mt-1 font-display font-black text-primary text-3xl sm:text-4xl lg:text-5xl">
             Signature Menu
           </h2>
-          <p data-reveal data-reveal-delay="0.14" className="mt-4 text-sm text-primary/65 leading-relaxed max-w-sm mx-auto break-keep">
+          <p data-reveal data-reveal-delay="0.14" className="mt-4 text-sm md:text-base text-primary/65 leading-relaxed max-w-sm mx-auto break-keep">
             매일 아침 신선한 재료로 준비하는<br />
             GREEN BITE의 시그니처 메뉴를 만나보세요.
           </p>
@@ -43,7 +43,7 @@ export default function SignatureMenu() {
                   <h3 className="font-display font-bold text-primary text-xl">
                     {item.name}
                   </h3>
-                  <p className="mt-2 text-sm text-text/75 leading-relaxed break-keep">
+                  <p className="mt-2 text-sm md:text-base text-text/75 leading-relaxed break-keep">
                     {item.description}
                   </p>
                 </div>

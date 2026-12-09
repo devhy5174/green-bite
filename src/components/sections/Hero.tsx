@@ -221,7 +221,7 @@ export default function Hero() {
               FRESH MOOD.
             </h1>
 
-            <p className="mt-3 md:mt-5 text-sm md:text-[1.05rem] text-muted leading-relaxed">
+            <p className="mt-3 md:mt-5 text-base md:text-[1.05rem] text-muted leading-relaxed">
               신선한 채소와 풍성한 재료로 만드는 건강한 한 끼.<br />
               매일 아침 직접 손질해 준비합니다.
             </p>
@@ -229,7 +229,7 @@ export default function Hero() {
             <div className="mt-4 lg:mt-6 flex flex-wrap gap-2 lg:gap-3 justify-center lg:justify-start">
               <a
                 href="#menu"
-                className="group inline-flex items-center gap-2 bg-primary text-lime px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-xs md:text-sm tracking-wide hover:opacity-90 transition-opacity min-h-[40px] md:min-h-[44px]"
+                className="group inline-flex items-center gap-2 bg-primary text-lime px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity min-h-[40px] md:min-h-[44px]"
               >
                 메뉴 둘러보기
                 <svg
@@ -242,7 +242,7 @@ export default function Hero() {
               </a>
               <a
                 href="#brand"
-                className="inline-flex items-center border-2 border-primary text-primary px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-xs md:text-sm tracking-wide hover:bg-primary hover:text-lime transition-colors min-h-[40px] md:min-h-[44px]"
+                className="inline-flex items-center border-2 border-primary text-primary px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:bg-primary hover:text-lime transition-colors min-h-[40px] md:min-h-[44px]"
               >
                 브랜드 소개
               </a>
@@ -256,8 +256,8 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-display font-semibold text-sm text-primary">신선한 재료</p>
-                  <p className="text-xs text-muted mt-0.5">매일 직접 손질</p>
+                  <p className="font-display font-semibold text-sm md:text-base text-primary">신선한 재료</p>
+                  <p className="text-xs md:text-sm text-muted mt-0.5">매일 직접 손질</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 md:gap-3">
@@ -268,8 +268,8 @@ export default function Hero() {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-display font-semibold text-sm text-primary">당일 준비</p>
-                  <p className="text-xs text-muted mt-0.5">아침마다 신선하게</p>
+                  <p className="font-display font-semibold text-sm md:text-base text-primary">당일 준비</p>
+                  <p className="text-xs md:text-sm text-muted mt-0.5">아침마다 신선하게</p>
                 </div>
               </div>
             </div>
