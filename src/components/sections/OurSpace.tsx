@@ -1,35 +1,30 @@
 import { IMAGES } from '../../data/images';
 import ImageWithFallback from '../ui/ImageWithFallback';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export default function OurSpace() {
+  const ref = useScrollReveal<HTMLElement>();
+
   return (
-    <section id="space" className="section-padding bg-surface">
+    <section ref={ref} id="space" className="py-10 lg:py-12 bg-surface">
       <div className="page-container">
 
-        {/* 섹션 헤더 */}
-        <header className="mb-12 lg:mb-16">
-          <span className="font-script text-2xl text-accent">
+        <header className="mb-8 lg:mb-8">
+          <span data-reveal className="font-script text-2xl text-accent block">
             Our Space
           </span>
-          <h2 className="mt-1 font-display font-black text-primary text-3xl sm:text-4xl lg:text-5xl">
+          <h2 data-reveal data-reveal-delay="0.08" className="mt-1 font-display font-black text-primary text-3xl sm:text-4xl lg:text-5xl">
             Our Space
           </h2>
         </header>
 
-        {/*
-          갤러리 레이아웃
-          - 모바일: 1열 세로 스택
-          - 태블릿(md): 2열, 대표 이미지 full-width + 서브 2개 나란히
-          - 데스크톱(lg): 3열 그리드, 대표 이미지가 2열×2행 차지
-        */}
         <div className="
           grid gap-4
           grid-cols-1
           md:grid-cols-2 md:gap-5
-          lg:grid-cols-3 lg:grid-rows-2 lg:gap-5 lg:h-[540px]
+          lg:grid-cols-3 lg:grid-rows-2 lg:gap-4 lg:h-[440px]
         ">
-          {/* 대표 이미지 — 데스크톱에서 col 2칸 × row 2칸 */}
-          <div className="
+          <div data-reveal className="
             relative overflow-hidden rounded-card bg-border
             aspect-[4/3]
             md:col-span-2 md:aspect-[16/9]
@@ -42,8 +37,7 @@ export default function OurSpace() {
             />
           </div>
 
-          {/* 서브 이미지 1 */}
-          <div className="
+          <div data-reveal data-reveal-delay="0.1" className="
             relative overflow-hidden rounded-card bg-border
             aspect-[4/3]
             lg:aspect-auto
@@ -55,8 +49,7 @@ export default function OurSpace() {
             />
           </div>
 
-          {/* 서브 이미지 2 */}
-          <div className="
+          <div data-reveal data-reveal-delay="0.18" className="
             relative overflow-hidden rounded-card bg-border
             aspect-[4/3]
             lg:aspect-auto
