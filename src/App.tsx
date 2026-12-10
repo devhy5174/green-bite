@@ -1,3 +1,4 @@
+import { SECTIONS } from './data/navigation';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -5,6 +6,9 @@ import BrandStory from './components/sections/BrandStory';
 import SignatureMenu from './components/sections/SignatureMenu';
 import OurSpace from './components/sections/OurSpace';
 import ContactVisit from './components/sections/ContactVisit';
+
+const show = (id: string) =>
+  SECTIONS.find(s => s.id === id)?.visible !== false;
 
 export default function App() {
   return (
@@ -14,10 +18,10 @@ export default function App() {
       <div className="pt-16 md:pt-20">
         <main>
           <Hero />
-          <BrandStory />
-          <SignatureMenu />
-          <OurSpace />
-          <ContactVisit />
+          {show('brand')   && <BrandStory />}
+          {show('menu')    && <SignatureMenu />}
+          {show('space')   && <OurSpace />}
+          {show('contact') && <ContactVisit />}
         </main>
         <Footer />
       </div>

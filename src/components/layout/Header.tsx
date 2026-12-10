@@ -1,11 +1,6 @@
 import { useState, useEffect } from 'react';
-
-const NAV_LINKS = [
-  { href: '#brand',   label: '브랜드', en: 'Brand' },
-  { href: '#menu',    label: '메뉴',   en: 'Menu' },
-  { href: '#space',   label: '공간',   en: 'Space' },
-  { href: '#contact', label: '문의',   en: 'Contact' },
-] as const;
+import { NAV_LINKS } from '../../data/navigation';
+import { SITE } from '../../data/site';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,9 +26,9 @@ export default function Header() {
           <a
             href="#"
             className="font-display font-black text-xl tracking-tight text-primary hover:text-accent transition-colors duration-300"
-            aria-label="GREEN BITE 홈"
+            aria-label={`${SITE.name} 홈`}
           >
-            GREEN BITE
+            {SITE.name}
           </a>
 
           <nav className="hidden lg:flex items-center gap-8" aria-label="주요 메뉴">
@@ -95,7 +90,7 @@ export default function Header() {
             className="font-display font-black text-lg tracking-tight text-primary"
             onClick={() => setIsOpen(false)}
           >
-            GREEN BITE
+            {SITE.name}
           </a>
           <button
             className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-lime/50 text-primary transition-colors"
@@ -134,8 +129,8 @@ export default function Header() {
         {/* 드로어 하단 */}
         <div className="px-6 py-8 flex-shrink-0">
           <div className="h-px bg-border mb-6" />
-          <p className="font-script text-lg text-accent">Fresh Food, Fresh Mood.</p>
-          <p className="text-xs text-muted/50 mt-1">© 2026 GREEN BITE</p>
+          <p className="font-script text-lg text-accent">{SITE.slogan}</p>
+          <p className="text-xs text-muted/50 mt-1">© {new Date().getFullYear()} {SITE.name}</p>
         </div>
       </div>
     </>

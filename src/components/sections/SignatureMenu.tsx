@@ -1,6 +1,9 @@
 import { SIGNATURE_MENU } from '../../data/menu';
 import ImageWithFallback from '../ui/ImageWithFallback';
+import { CONTENT } from '../../data/content';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+
+const c = CONTENT.signatureMenu;
 
 export default function SignatureMenu() {
   const ref = useScrollReveal<HTMLElement>();
@@ -12,14 +15,14 @@ export default function SignatureMenu() {
         {/* 헤더 — 중앙 정렬 */}
         <header className="mb-8 text-center">
           <span data-reveal className="font-script text-2xl text-accent block">
-            Our Menu
+            {c.eyebrow}
           </span>
           <h2 data-reveal data-reveal-delay="0.08" className="mt-1 font-display font-black text-primary text-3xl sm:text-4xl lg:text-5xl">
-            Signature Menu
+            {c.headline}
           </h2>
           <p data-reveal data-reveal-delay="0.14" className="mt-4 text-sm md:text-base text-primary/65 leading-relaxed max-w-sm mx-auto break-keep">
-            매일 아침 신선한 재료로 준비하는<br />
-            GREEN BITE의 시그니처 메뉴를 만나보세요.
+            {c.description[0]}<br />
+            {c.description[1]}
           </p>
         </header>
 
@@ -56,10 +59,10 @@ export default function SignatureMenu() {
         {/* 전체 메뉴 보기 버튼 */}
         <div data-reveal data-reveal-delay="0.2" className="mt-10 text-center">
           <a
-            href="#contact"
+            href={c.cta.href}
             className="inline-flex items-center gap-2 border-2 border-primary text-primary px-8 py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:bg-primary hover:text-lime transition-colors min-h-[44px]"
           >
-            전체 메뉴 보기
+            {c.cta.label}
           </a>
         </div>
 

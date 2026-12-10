@@ -3,8 +3,26 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { INGREDIENTS, emptyPlate, salad } from '../../data/ingredients';
+import { CONTENT } from '../../data/content';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const c = CONTENT.hero;
+
+// 배지 아이콘 맵 — iconKey에 맞는 SVG를 렌더링
+const BADGE_ICONS: Record<string, (colorClass: string) => React.ReactElement> = {
+  shield: (colorClass) => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={colorClass} aria-hidden="true">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </svg>
+  ),
+  clock: (colorClass) => (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={colorClass} aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  ),
+};
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -213,25 +231,25 @@ export default function Hero() {
           {/* ── 오른쪽(태블릿↑에선 아래): 텍스트 콘텐츠 ── */}
           <div className="text-center lg:text-left">
             <span className="font-script text-2xl text-accent">
-              Farm Fresh
+              {c.eyebrow}
             </span>
 
             <h1 className="mt-2 font-display font-black leading-none tracking-tight text-primary text-3xl min-[380px]:text-4xl sm:text-5xl xl:text-6xl">
-              FRESH FOOD,<br />
-              FRESH MOOD.
+              {c.headline[0]}<br />
+              {c.headline[1]}
             </h1>
 
             <p className="mt-3 md:mt-5 text-base md:text-[1.05rem] text-muted leading-relaxed">
-              신선한 채소와 풍성한 재료로 만드는 건강한 한 끼.<br />
-              매일 아침 직접 손질해 준비합니다.
+              {c.description[0]}<br />
+              {c.description[1]}
             </p>
 
             <div className="mt-4 lg:mt-6 flex flex-wrap gap-2 lg:gap-3 justify-center lg:justify-start">
               <a
-                href="#menu"
+                href={c.cta.primary.href}
                 className="group inline-flex items-center gap-2 bg-primary text-lime px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity min-h-[40px] md:min-h-[44px]"
               >
-                메뉴 둘러보기
+                {c.cta.primary.label}
                 <svg
                   width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -241,37 +259,25 @@ export default function Hero() {
                 </svg>
               </a>
               <a
-                href="#brand"
+                href={c.cta.secondary.href}
                 className="inline-flex items-center border-2 border-primary text-primary px-5 py-2.5 md:px-7 md:py-4 rounded-button font-display font-semibold text-sm tracking-wide hover:bg-primary hover:text-lime transition-colors min-h-[40px] md:min-h-[44px]"
               >
-                브랜드 소개
+                {c.cta.secondary.label}
               </a>
             </div>
 
             <div className="mt-4 pt-4 lg:mt-6 lg:pt-6 border-t border-border flex flex-wrap gap-4 lg:gap-10 justify-center lg:justify-start">
-              <div className="flex items-center gap-2 md:gap-3">
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-lime flex items-center justify-center flex-shrink-0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary" aria-hidden="true">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
+              {c.badges.map((badge) => (
+                <div key={badge.iconKey} className="flex items-center gap-2 md:gap-3">
+                  <div className={`w-8 h-8 md:w-10 md:h-10 rounded-full ${badge.bgClass} flex items-center justify-center flex-shrink-0`}>
+                    {BADGE_ICONS[badge.iconKey]?.(badge.iconColorClass)}
+                  </div>
+                  <div>
+                    <p className="font-display font-semibold text-sm md:text-base text-primary">{badge.title}</p>
+                    <p className="text-xs md:text-sm text-muted mt-0.5">{badge.subtitle}</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-display font-semibold text-sm md:text-base text-primary">신선한 재료</p>
-                  <p className="text-xs md:text-sm text-muted mt-0.5">매일 직접 손질</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 md:gap-3">
-                <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-orange/15 flex items-center justify-center flex-shrink-0">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-orange" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </div>
-                <div>
-                  <p className="font-display font-semibold text-sm md:text-base text-primary">당일 준비</p>
-                  <p className="text-xs md:text-sm text-muted mt-0.5">아침마다 신선하게</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 

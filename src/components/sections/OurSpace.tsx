@@ -1,6 +1,9 @@
 import { IMAGES } from '../../data/images';
+import { CONTENT } from '../../data/content';
 import ImageWithFallback from '../ui/ImageWithFallback';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
+
+const c = CONTENT.ourSpace;
 
 export default function OurSpace() {
   const ref = useScrollReveal<HTMLElement>();
@@ -11,10 +14,10 @@ export default function OurSpace() {
 
         <header className="mb-8 lg:mb-8">
           <span data-reveal className="font-script text-2xl text-accent block">
-            Our Space
+            {c.eyebrow}
           </span>
           <h2 data-reveal data-reveal-delay="0.08" className="mt-1 font-display font-black text-primary text-3xl sm:text-4xl lg:text-5xl">
-            Our Space
+            {c.headline}
           </h2>
         </header>
 
@@ -31,8 +34,8 @@ export default function OurSpace() {
             lg:col-span-2 lg:row-span-2 lg:aspect-auto
           ">
             <ImageWithFallback
-              src={IMAGES.space.main}
-              alt="GREEN BITE 매장 전경"
+              src={IMAGES.space.main.src}
+              alt={IMAGES.space.main.alt}
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
@@ -43,8 +46,8 @@ export default function OurSpace() {
             lg:aspect-auto
           ">
             <ImageWithFallback
-              src={IMAGES.space.sub1}
-              alt="GREEN BITE 매장 내부"
+              src={IMAGES.space.sub1.src}
+              alt={IMAGES.space.sub1.alt}
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>
@@ -55,8 +58,8 @@ export default function OurSpace() {
             lg:aspect-auto
           ">
             <ImageWithFallback
-              src={IMAGES.space.sub2}
-              alt="GREEN BITE 매장 카운터"
+              src={IMAGES.space.sub2.src}
+              alt={IMAGES.space.sub2.alt}
               className="absolute inset-0 w-full h-full object-cover"
             />
           </div>

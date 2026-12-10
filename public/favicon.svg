@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#29452A"/>
+  <!-- 재료 (채소 톱핑) -->
+  <circle cx="12" cy="12" r="2" fill="#D9FFA8"/>
+  <circle cx="20" cy="11" r="2" fill="#D9FFA8"/>
+  <circle cx="16" cy="10" r="1.6" fill="#D9FFA8" opacity="0.75"/>
+  <!-- 그릇 테두리 선 -->
+  <line x1="6" y1="16" x2="26" y2="16" stroke="#D9FFA8" stroke-width="2" stroke-linecap="round"/>
+  <!-- 그릇 하단 반원 -->
+  <path d="M6 16 Q6 25 16 25 Q26 25 26 16" stroke="#D9FFA8" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

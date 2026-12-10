@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml — 검색엔진에게 "이 사이트에 이런 페이지가 있어요"라고 목록을 알려주는 파일.
+  크롤러가 직접 발견하기 어려운 페이지를 빠짐없이 색인하도록 돕는다.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://devhy5174.github.io/green-bite/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

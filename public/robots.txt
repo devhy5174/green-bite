@@ -1,0 +1,7 @@
+# robots.txt — 검색엔진 크롤러(봇)에게 이 사이트를 수집해도 된다고 알려주는 파일.
+# "어떤 봇이든 전체 허용" + "sitemap.xml 위치 안내" 두 가지 역할을 한다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://devhy5174.github.io/green-bite/sitemap.xml
