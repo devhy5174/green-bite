@@ -47,6 +47,7 @@
     @apply bg-background text-text font-body antialiased;
     margin: 0;
     min-width: 320px;
+    overscroll-behavior-y: none;
   }
 
   button {
