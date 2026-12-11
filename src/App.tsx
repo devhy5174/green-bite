@@ -6,6 +6,7 @@ import BrandStory from './components/sections/BrandStory';
 import SignatureMenu from './components/sections/SignatureMenu';
 import OurSpace from './components/sections/OurSpace';
 import ContactVisit from './components/sections/ContactVisit';
+import FloatingContact from './components/ui/FloatingContact';
 
 const show = (id: string) =>
   SECTIONS.find(s => s.id === id)?.visible !== false;
@@ -25,6 +26,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <FloatingContact />
     </>
   );
 }
